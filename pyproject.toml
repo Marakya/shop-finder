@@ -1,0 +1,21 @@
+[project]
+name = "shop-finder"
+version = "0.1.0"
+description = "Сервис поиска поставщиков продуктов питания"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "sqlalchemy>=2.0",
+    "openai>=1.54.3",
+    "python-dotenv==1.0.1",
+    "nest_asyncio>=1.6.0",
+    "pandas>=2.0.0",
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.30.6",
+    "pydantic==2.9.2",
+    "streamlit==1.39.0",
+    "sqlitecloud>=0.0.83",
+    "duckduckgo-search>=8.1.1",
+    "ddgs>=9.14.4",
+    "loguru>=0.7.3",
+]
+
