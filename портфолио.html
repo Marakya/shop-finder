@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Екатерина Маяцкая — AI Automation Specialist / Data Scientist</title>
+<meta name="description" content="Превращаю ИИ в рабочие инструменты: чат-ассистенты, агентные пайплайны, обработка документов, RAG-поиск и автоматизация бизнес-процессов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#100c0a;
+    --bg-2:#15100d;
+    --surface:#1b1511;
+    --surface-2:#221a15;
+    --line:rgba(245,235,225,.10);
+    --line-strong:rgba(245,235,225,.18);
+    --text:#f4ede5;
+    --muted:#ab9c8e;
+    --faint:#75685c;
+    --paprika:#ff5d28;
+    --paprika-2:#ff7a48;
+    --paprika-soft:rgba(255,93,40,.12);
+    --cyan:#2fd1d8;
+    --cyan-soft:rgba(47,209,216,.12);
+    --amber:#f5b133;
+    --maxw:1180px;
+    --ease:cubic-bezier(.16,.84,.32,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Schibsted Grotesk",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+    mix-blend-mode:screen;opacity:.5;
+  }
+
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--paprika);color:#1a0e07}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  .mono{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--faint);
+  }
+  .eyebrow{display:inline-flex;align-items:center;gap:11px;margin-bottom:26px}
+  .eyebrow .num{color:var(--paprika)}
+  .eyebrow .bar{width:34px;height:1px;background:var(--line-strong)}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(16,12,10,.62);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s,background .4s;
+  }
+  nav.scrolled{border-color:var(--line);background:rgba(16,12,10,.82)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.01em}
+  .brand .mark{
+    width:30px;height:30px;border-radius:8px;flex:none;
+    background:linear-gradient(135deg,var(--paprika),var(--amber));
+    display:grid;place-items:center;color:#1a0e07;font-family:"Fraunces",serif;font-weight:600;font-size:16px;
+    box-shadow:0 4px 18px rgba(255,93,40,.35);
+  }
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:14px;color:var(--muted);transition:color .25s;position:relative}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.04em;
+    padding:9px 16px;border:1px solid var(--line-strong);border-radius:999px;color:var(--text);
+    transition:all .25s;
+  }
+  .nav-cta:hover{background:var(--paprika);border-color:var(--paprika);color:#1a0e07}
+  @media(max-width:820px){.nav-links a:not(.nav-cta){display:none}}
+
+  /* ---------- HERO ---------- */
+  header{position:relative;padding:188px 0 96px;overflow:hidden}
+  .hero-glow{
+    position:absolute;top:-180px;right:-120px;width:680px;height:680px;border-radius:50%;
+    background:radial-gradient(circle,var(--paprika-soft),transparent 62%);
+    filter:blur(28px);pointer-events:none;z-index:0;
+  }
+  .hero-glow.two{top:240px;left:-220px;right:auto;width:520px;height:520px;background:radial-gradient(circle,var(--cyan-soft),transparent 64%)}
+  .hero-grid{
+    position:absolute;inset:0;z-index:0;opacity:.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 60% 25%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 80% 60% at 60% 25%,#000 30%,transparent 75%);
+  }
+  .hero-content{position:relative;z-index:2;max-width:960px}
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:400;
+    font-size:clamp(2.6rem,6.4vw,5.2rem);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin-bottom:30px;
+  }
+  h1 em{font-style:italic;color:var(--paprika);font-weight:500}
+  h1 .cyan{color:var(--cyan)}
+  .hero-sub{font-size:clamp(1.05rem,2vw,1.32rem);color:var(--muted);max-width:680px;line-height:1.62;margin-bottom:40px}
+  .hero-sub b{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;
+    transition:all .3s var(--ease);
+  }
+  .btn-primary{background:var(--paprika);color:#1a0e07;box-shadow:0 8px 30px rgba(255,93,40,.32)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(255,93,40,.45)}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--paprika);color:var(--paprika)}
+  .btn svg{width:16px;height:16px}
+
+  /* stat strip */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:78px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .stat{padding:26px 24px 24px;border-right:1px solid var(--line);position:relative}
+  .stat:last-child{border-right:none}
+  .stat .v{font-family:"Fraunces",serif;font-size:2.5rem;font-weight:500;line-height:1;letter-spacing:-.02em}
+  .stat .v .u{font-size:1.1rem;color:var(--paprika);margin-left:2px}
+  .stat .l{margin-top:10px;color:var(--muted);font-size:13.5px;line-height:1.4}
+  @media(max-width:760px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:104px 0;position:relative}
+  .sec-head{max-width:760px;margin-bottom:58px}
+  h2{
+    font-family:"Fraunces",serif;font-weight:400;
+    font-size:clamp(1.9rem,4vw,3.05rem);line-height:1.08;letter-spacing:-.02em;
+  }
+  h2 em{font-style:italic;color:var(--paprika)}
+  .sec-head p{color:var(--muted);margin-top:20px;font-size:1.08rem;line-height:1.65;max-width:640px}
+
+  /* fit / positioning band */
+  .fit{background:linear-gradient(180deg,var(--bg),var(--bg-2));border-top:1px solid var(--line)}
+  .fit-lead{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:400;
+    font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.4;letter-spacing:-.01em;max-width:920px;
+  }
+  .fit-lead b{font-style:normal;font-weight:500;color:var(--paprika)}
+  .fit-lead .c{color:var(--cyan);font-style:normal;font-weight:500}
+
+  /* mapping list */
+  .map{margin-top:8px;border-top:1px solid var(--line)}
+  .map-row{
+    display:grid;grid-template-columns:0.95fr 1.25fr;gap:40px;
+    padding:30px 0;border-bottom:1px solid var(--line);align-items:start;
+    transition:background .3s;
+  }
+  .map-row:hover{background:rgba(255,255,255,.015)}
+  .map-task{display:flex;gap:16px;align-items:flex-start}
+  .map-task .dot{width:9px;height:9px;border-radius:50%;background:var(--paprika);flex:none;margin-top:8px;box-shadow:0 0 0 4px var(--paprika-soft)}
+  .map-task h4{font-size:1.18rem;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+  .map-task .from{display:block;margin-top:6px;color:var(--faint);font-size:13px}
+  .map-proof{color:var(--muted);font-size:15.5px;line-height:1.6}
+  .map-proof b{color:var(--text);font-weight:600}
+  .map-proof .tag{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.03em;
+    color:var(--cyan);background:var(--cyan-soft);padding:2px 8px;border-radius:5px;margin:2px 3px 0 0;
+  }
+  @media(max-width:780px){.map-row{grid-template-columns:1fr;gap:14px}}
+
+  /* projects */
+  .projects{background:var(--bg-2);border-top:1px solid var(--line)}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:840px){.proj-grid{grid-template-columns:1fr}}
+  .card{
+    position:relative;border:1px solid var(--line);border-radius:18px;padding:32px 30px 30px;
+    background:linear-gradient(170deg,var(--surface),var(--bg-2));
+    overflow:hidden;transition:transform .4s var(--ease),border-color .4s;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:18px;padding:1px;pointer-events:none;
+    background:linear-gradient(140deg,transparent 40%,var(--paprika-soft));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;
+  }
+  .card:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+  .card:hover::before{opacity:1}
+  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .card-ix{font-family:"Fraunces",serif;font-size:2.3rem;font-weight:300;color:var(--faint);line-height:1}
+  .card-where{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;color:var(--paprika);text-transform:uppercase;text-align:right}
+  .card h3{font-family:"Fraunces",serif;font-weight:500;font-size:1.5rem;line-height:1.18;letter-spacing:-.01em;margin-bottom:14px}
+  .card p{color:var(--muted);font-size:15px;line-height:1.62}
+  .card ul{list-style:none;margin:16px 0 0}
+  .card li{position:relative;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.5;margin-bottom:9px}
+  .card li::before{content:"›";position:absolute;left:0;top:-1px;color:var(--paprika);font-weight:700}
+  .card li b{color:var(--text);font-weight:600}
+  .card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .card-tags span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.03em;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:6px}
+
+  /* stack */
+  .stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:820px){.stack-grid{grid-template-columns:1fr}}
+  .stack-col{border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:var(--surface);transition:border-color .3s}
+  .stack-col:hover{border-color:var(--line-strong)}
+  .stack-col h4{display:flex;align-items:center;gap:10px;font-size:.96rem;font-weight:600;letter-spacing:.01em;margin-bottom:18px}
+  .stack-col h4 .ico{width:22px;height:22px;border-radius:6px;background:var(--paprika-soft);display:grid;place-items:center;color:var(--paprika);font-family:"JetBrains Mono",monospace;font-size:11px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:5px 11px;border-radius:999px;transition:all .25s}
+  .chip:hover{color:var(--text);border-color:var(--paprika);background:var(--paprika-soft)}
+  .chip.key{color:var(--text);border-color:var(--line-strong)}
+
+  /* timeline */
+  .timeline{border-top:1px solid var(--line)}
+  .tl-row{
+    display:grid;grid-template-columns:200px 1fr;gap:36px;
+    padding:30px 0;border-bottom:1px solid var(--line);align-items:start;transition:background .3s;
+  }
+  .tl-row:hover{background:rgba(255,255,255,.015)}
+  .tl-when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint);letter-spacing:.02em;padding-top:4px}
+  .tl-when .cur{color:var(--cyan)}
+  .tl-body h4{font-size:1.16rem;font-weight:600;letter-spacing:-.01em}
+  .tl-body .org{color:var(--paprika);font-weight:500;font-size:14.5px;margin:3px 0 12px}
+  .tl-body p{color:var(--muted);font-size:14.5px;line-height:1.58}
+  @media(max-width:720px){.tl-row{grid-template-columns:1fr;gap:8px}.tl-when{padding-top:0}}
+
+  /* education + pubs */
+  .edu{background:var(--bg-2);border-top:1px solid var(--line)}
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.edu-grid{grid-template-columns:1fr}}
+  .edu-box{border:1px solid var(--line);border-radius:16px;padding:28px 26px;background:var(--surface)}
+  .edu-box h4{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:22px}
+  .deg{padding:16px 0;border-bottom:1px solid var(--line)}
+  .deg:last-child{border-bottom:none;padding-bottom:0}
+  .deg:first-of-type{padding-top:0}
+  .deg .y{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--paprika)}
+  .deg .t{font-weight:600;margin:5px 0 3px;line-height:1.3}
+  .deg .s{color:var(--muted);font-size:14px;line-height:1.45}
+  .pub{display:block;padding:16px 0;border-bottom:1px solid var(--line);transition:padding-left .3s}
+  .pub:last-child{border-bottom:none}
+  .pub:hover{padding-left:8px}
+  .pub .t{font-weight:600;line-height:1.32;display:flex;gap:8px;align-items:baseline}
+  .pub .t .arr{color:var(--paprika);transition:transform .3s}
+  .pub:hover .t .arr{transform:translate(3px,-3px)}
+  .pub .m{color:var(--muted);font-size:13.5px;margin-top:5px}
+  .pub .badge{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.04em;color:var(--amber);border:1px solid rgba(245,177,51,.35);background:rgba(245,177,51,.08);padding:2px 7px;border-radius:5px;margin-left:8px}
+
+  /* contact / footer */
+  .contact{background:linear-gradient(180deg,var(--bg-2),var(--bg));border-top:1px solid var(--line);text-align:center;padding:120px 0 60px}
+  .contact h2{margin-bottom:26px}
+  .contact .lead{color:var(--muted);max-width:560px;margin:0 auto 42px;font-size:1.1rem}
+  .contact-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .ccard{
+    display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;
+    padding:16px 22px;background:var(--surface);transition:all .3s;
+  }
+  .ccard:hover{border-color:var(--paprika);transform:translateY(-3px)}
+  .ccard .ic{width:34px;height:34px;border-radius:9px;background:var(--paprika-soft);display:grid;place-items:center;color:var(--paprika);flex:none}
+  .ccard .ic svg{width:17px;height:17px}
+  .ccard .k{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .ccard .val{font-weight:600;font-size:15px}
+  .foot{margin-top:70px;padding-top:30px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;color:var(--faint);font-size:13px}
+  .foot .mono{font-size:11px}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .stagger>*{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .stagger.in>*{opacity:1;transform:none}
+  .stagger.in>*:nth-child(1){transition-delay:.04s}
+  .stagger.in>*:nth-child(2){transition-delay:.12s}
+  .stagger.in>*:nth-child(3){transition-delay:.2s}
+  .stagger.in>*:nth-child(4){transition-delay:.28s}
+  .stagger.in>*:nth-child(5){transition-delay:.36s}
+  .stagger.in>*:nth-child(6){transition-delay:.44s}
+  @media(prefers-reduced-motion:reduce){.reveal,.stagger>*{opacity:1!important;transform:none!important;transition:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="mark">М</span>
+      <span>Екатерина Маяцкая</span>
+    </a>
+    <div class="nav-links">
+      <a href="#fit">Соответствие</a>
+      <a href="#projects">Проекты</a>
+      <a href="#stack">Стек</a>
+      <a href="#experience">Опыт</a>
+      <a class="nav-cta" href="#contact">Связаться →</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="hero-glow"></div>
+  <div class="hero-glow two"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow mono reveal"><span class="num">//</span> Data Scientist <span class="bar"></span> разработка ИИ-инструментов для бизнеса</div>
+      <h1 class="reveal">Встраиваю ИИ в&nbsp;<em>бизнес-процессы</em> и&nbsp;превращаю ручную рутину в&nbsp;<span class="cyan">рабочие инструменты</span>.</h1>
+      <p class="hero-sub reveal">Два года разрабатываю LLM- и&nbsp;агентные системы, которые сокращают объём ручной работы. Сейчас в&nbsp;Сбере веду внутренний AI-продукт для аналитиков: чат-ассистенты, агенты на&nbsp;LangGraph и&nbsp;поиск по&nbsp;базе знаний. Моя специализация&nbsp;— доводить решение от&nbsp;прототипа до&nbsp;инструмента, который реально используется командой в&nbsp;ежедневной работе.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#fit">
+          Почему подхожу под роль
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#projects">Ключевые проекты</a>
+      </div>
+
+      <div class="stats stagger">
+        <div class="stat"><div class="v">3,5<span class="u">года</span></div><div class="l">в&nbsp;данных, ML и&nbsp;ИИ</div></div>
+        <div class="stat"><div class="v">~2<span class="u">года</span></div><div class="l">коммерческой разработки LLM и&nbsp;агентов</div></div>
+        <div class="stat"><div class="v">10<span class="u">+</span></div><div class="l">внедрённых AI-инструментов и&nbsp;ботов</div></div>
+        <div class="stat"><div class="v">2<span class="u">×</span></div><div class="l">публикации IEEE, одна — лучшая в&nbsp;секции IT</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ FIT ============ -->
+<section class="fit" id="fit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow mono"><span class="num">01</span><span class="bar"></span> Почему мой опыт подходит</div>
+      <h2>Вакансия&nbsp;— о&nbsp;<em>встраивании ИИ в&nbsp;бизнес-процессы</em>. Это и&nbsp;есть моя ежедневная работа.</h2>
+    </div>
+
+    <p class="fit-lead reveal">Goulash.tech автоматизирует операционные процессы ресторанов и&nbsp;доставки. Моя сильная сторона&nbsp;— <b>находить, где задачи выполняются вручную</b>, заменять их&nbsp;ботом или агентом, <span class="c">интегрировать решение с&nbsp;внутренними системами и&nbsp;базами данных</span> и&nbsp;<span class="c">подтверждать его эффективность метриками</span>. Ниже&nbsp;— соответствие моего опыта каждому пункту вакансии.</p>
+
+    <div class="map" id="map">
+      <!-- rows injected as static for reliability -->
+      <div class="map-row reveal">
+        <div class="map-task"><span class="dot"></span><div><h4>Чат-боты, ассистенты и&nbsp;мини-инструменты</h4><span class="from">— требование вакансии</span></div></div>
+        <div class="map-proof">В&nbsp;Сбере разработала чат-помощника по&nbsp;продукту, помощника для написания бизнес-требований и&nbsp;инструмент, который генерирует и&nbsp;валидирует код UML-диаграмм. Ранее&nbsp;— ассистента для сотрудников маркетплейсов. Разработка подобных решений для&nbsp;меня&nbsp;— отлаженный процесс, а&nbsp;не&nbsp;эксперимент.
+        <div><span class="tag">OpenSearch</span><span class="tag">BM25</span><span class="tag">RAG</span><span class="tag">ChromaDB</span><span class="tag">память диалога</span></div></div>
+      </div>
+
+      <div class="map-row reveal">
+        <div class="map-task"><span class="dot"></span><div><h4>Обработка документов: счета, договоры, накладные</h4><span class="from">— указано в&nbsp;вакансии</span></div></div>
+        <div class="map-proof">Недавно завершила проект для организации в&nbsp;Челябинске&nbsp;— автоматизацию проверки документов с&nbsp;помощью ИИ. Также разработала пайплайн извлечения нужных данных из&nbsp;документов и&nbsp;агента, который проверяет и&nbsp;дозаполняет таблицы. Счета, договоры и&nbsp;накладные обрабатываются по&nbsp;той&nbsp;же логике.
+        <div><span class="tag">BERT</span><span class="tag">CRF / BiLSTM</span><span class="tag">NER</span><span class="tag">валидация полей</span></div></div>
+      </div>
+
+      <div class="map-row reveal">
+        <div class="map-task"><span class="dot"></span><div><h4>Поиск по&nbsp;внутренней базе знаний</h4><span class="from">— один из&nbsp;пунктов вакансии</span></div></div>
+        <div class="map-proof">Реализую поиск, который учитывает смысл запроса, а&nbsp;не&nbsp;только ключевые слова. В&nbsp;«Инджайм» разработала агента с&nbsp;пятью инструментами: он&nbsp;самостоятельно выбирает источник ответа в&nbsp;зависимости от&nbsp;запроса пользователя. Тот&nbsp;же подход применим к&nbsp;вашей внутренней документации.
+        <div><span class="tag">RAG / GraphRAG</span><span class="tag">Qdrant</span><span class="tag">FAISS</span><span class="tag">Reranker</span></div></div>
+      </div>
+
+      <div class="map-row reveal">
+        <div class="map-task"><span class="dot"></span><div><h4>Интеграция ИИ с&nbsp;внутренними системами через API</h4><span class="from">— также в&nbsp;вакансии</span></div></div>
+        <div class="map-proof">Мои агенты не&nbsp;ограничиваются диалогом: они читают и&nbsp;записывают данные в&nbsp;PostgreSQL и&nbsp;таблицы, обращаются к&nbsp;внешним источникам и&nbsp;работают через разных провайдеров (OpenAI, Mistral, GigaChat, YandexGPT, OpenRouter). Python, SQL и&nbsp;API&nbsp;— рабочие инструменты, которые я&nbsp;применяю ежедневно.
+        <div><span class="tag">Python</span><span class="tag">SQL / PostgreSQL</span><span class="tag">LangGraph tools</span><span class="tag">Ollama</span></div></div>
+      </div>
+
+      <div class="map-row reveal">
+        <div class="map-task"><span class="dot"></span><div><h4>Автоматизация отчётов, аналитики и&nbsp;документов</h4><span class="from">— в&nbsp;списке задач вакансии</span></div></div>
+        <div class="map-proof">Агент на&nbsp;LangGraph, поблочно формирующий техническое задание, и&nbsp;помощник по&nbsp;бизнес-требованиям автоматизируют подготовку документов, на&nbsp;которую обычно уходят часы. Для регулярной аналитики использую Python, Pandas и&nbsp;A/B-тесты.
+        <div><span class="tag">LangGraph</span><span class="tag">Pandas / NumPy</span><span class="tag">A/B-тесты</span></div></div>
+      </div>
+
+      <div class="map-row reveal">
+        <div class="map-task"><span class="dot"></span><div><h4>Промпты, шаблоны, контент и&nbsp;обучение сотрудников</h4><span class="from">— входит в&nbsp;обязанности</span></div></div>
+        <div class="map-proof">Год работала экспертом по&nbsp;промпт-инжинирингу в&nbsp;«Зерокодере»: разрабатывала программу курса «Промт-инженер», записывала уроки и&nbsp;проводила QA-сессии. Сейчас преподаю генеративные модели в&nbsp;УрФУ и&nbsp;МФТИ. Я&nbsp;не&nbsp;только разрабатываю инструменты, но&nbsp;и&nbsp;обучаю команды эффективно ими пользоваться.
+        <div><span class="tag">prompt engineering</span><span class="tag">обучение</span><span class="tag">QA-сессии</span></div></div>
+      </div>
+
+      <div class="map-row reveal">
+        <div class="map-task"><span class="dot"></span><div><h4>Пилоты и&nbsp;оценка эффективности решений</h4><span class="from">— завершающий пункт вакансии</span></div></div>
+        <div class="map-proof">Запускала пилоты в&nbsp;нескольких проектах и&nbsp;умею подтверждать эффективность решения объективно: в&nbsp;Сбере разработала бенчмарк и&nbsp;метрики для сравнения моделей по&nbsp;количественным показателям, а&nbsp;не&nbsp;по&nbsp;субъективной оценке.
+        <div><span class="tag">RAGAS</span><span class="tag">LangSmith</span><span class="tag">Langfuse</span><span class="tag">бенчмарки</span></div></div>
+      </div>
+
+      <div class="map-row reveal">
+        <div class="map-task"><span class="dot"></span><div><h4>Работа с&nbsp;заказчиком и&nbsp;архитектура решения</h4><span class="from">— что превращает инструмент в&nbsp;продукт</span></div></div>
+        <div class="map-proof">Работаю в&nbsp;тесном контакте с&nbsp;бизнесом: общаюсь с&nbsp;заказчиками напрямую, <b>собираю и&nbsp;анализирую обратную связь</b> и&nbsp;на&nbsp;её&nbsp;основе <b>проектирую архитектуру решения</b>&nbsp;— что и&nbsp;как должно работать. По&nbsp;итогу провожу <b>презентацию продукта</b>, обеспечивая его реальное внедрение и&nbsp;использование.
+        <div><span class="tag">общение с&nbsp;заказчиком</span><span class="tag">сбор ОС</span><span class="tag">архитектура решения</span><span class="tag">презентация</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow mono"><span class="num">02</span><span class="bar"></span> Ключевые проекты</div>
+      <h2>Проекты, которые я&nbsp;<em>довела до&nbsp;продакшена</em></h2>
+      <p>Подобрала проекты, наиболее близкие к&nbsp;задачам вакансии: ассистенты, агенты, работа с&nbsp;документами и&nbsp;оценка качества.</p>
+    </div>
+
+    <div class="proj-grid stagger">
+      <div class="card">
+        <div class="card-top"><span class="card-ix">01</span><span class="card-where">Сбер · 2025 — н.в.</span></div>
+        <h3>AI-платформа для коммуникации заказчика и&nbsp;аналитика</h3>
+        <p>Набор ассистентов и&nbsp;агентов, снимающих с&nbsp;аналитиков рутину на&nbsp;всём пути&nbsp;— от&nbsp;идеи до&nbsp;готового технического задания.</p>
+        <ul>
+          <li><b>Чат-помощник по&nbsp;продукту</b> с&nbsp;гибридным поиском (OpenSearch + BM25) и&nbsp;памятью чата в&nbsp;PostgreSQL.</li>
+          <li><b>AI-помощник для бизнес-требований</b>&nbsp;— генерирует подсказки по&nbsp;написанию БТ прямо в&nbsp;чате.</li>
+          <li><b>Агент генерации ТЗ на&nbsp;LangGraph</b>&nbsp;— поблочно собирает разделы документа с&nbsp;реранкингом.</li>
+          <li>Генерация и&nbsp;валидация кода UML-диаграмм; транскрибация изображения в&nbsp;текст.</li>
+        </ul>
+        <div class="card-tags"><span>LangGraph</span><span>OpenSearch</span><span>BM25</span><span>Reranker</span><span>PostgreSQL</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-ix">02</span><span class="card-where">Инджайм · 2025</span></div>
+        <h3>Агенты для нормативки и&nbsp;заполнения таблиц</h3>
+        <p>Два агента для работы с&nbsp;документами и&nbsp;таблицами в&nbsp;строительной сфере, где цена ошибки высока.</p>
+        <ul>
+          <li><b>Агент с&nbsp;5&nbsp;инструментами</b> по&nbsp;нормативной документации: достаёт ответы из&nbsp;разных источников в&nbsp;зависимости от&nbsp;запроса, с&nbsp;памятью диалога.</li>
+          <li><b>LangGraph-цепочка с&nbsp;прерыванием</b>&nbsp;— агент итеративно проверяет и&nbsp;заполняет xlsx-таблицу характеристик деталей и&nbsp;пишет данные в&nbsp;БД.</li>
+        </ul>
+        <div class="card-tags"><span>LangGraph</span><span>агенты + tools</span><span>RAG</span><span>xlsx → БД</span><span>human-in-the-loop</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-ix">03</span><span class="card-where">УрФУ · внешний заказчик</span></div>
+        <h3>Автоматизация проверки документов на&nbsp;ИИ</h3>
+        <p>Внедрение ИИ в&nbsp;процессы компании. Последний завершённый проект&nbsp;— автоматизация проверки документов для организации в&nbsp;Челябинске.</p>
+        <ul>
+          <li>Снятие ручной рутины с&nbsp;проверки документов&nbsp;— прямой аналог обработки счетов, договоров и&nbsp;накладных.</li>
+          <li><b>Пайплайн NER</b> для извлечения именованных сущностей из&nbsp;документов (transformers / BERT).</li>
+          <li>Также: ИИ-помощник для рутинных задач преподавателей.</li>
+        </ul>
+        <div class="card-tags"><span>BERT</span><span>NER</span><span>document AI</span><span>автоматизация</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span class="card-ix">04</span><span class="card-where">Сбер · оценка качества</span></div>
+        <h3>Бенчмарк и&nbsp;пайплайн оценки LLM-решений</h3>
+        <p>Чтобы улучшать решение на&nbsp;основе данных, а&nbsp;не&nbsp;интуитивно, нужны метрики. Я&nbsp;их&nbsp;разработала&nbsp;— теперь видно, какая модель и&nbsp;конфигурация эффективнее.</p>
+        <ul>
+          <li><b>Бенчмарк пар БТ–ТЗ</b> и&nbsp;набор метрик под задачу.</li>
+          <li><b>Пайплайн оценки моделей</b>, на&nbsp;котором сравниваются разные LLM и&nbsp;конфигурации.</li>
+          <li>Observability и&nbsp;оценка RAG: LangSmith, Langfuse, RAGAS.</li>
+        </ul>
+        <div class="card-tags"><span>RAGAS</span><span>LangSmith</span><span>Langfuse</span><span>метрики</span><span>бенчмарки</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow mono"><span class="num">03</span><span class="bar"></span> Технологический стек</div>
+      <h2>Инструменты, которыми <em>собираю решения</em></h2>
+      <p>Покрывает весь путь&nbsp;— от&nbsp;прототипа агента до&nbsp;интеграции с&nbsp;данными и&nbsp;оценки качества.</p>
+    </div>
+
+    <div class="stack-grid stagger">
+      <div class="stack-col">
+        <h4><span class="ico">A</span>LLM &amp; Агенты</h4>
+        <div class="chips">
+          <span class="chip key">LangGraph</span><span class="chip key">LangChain</span><span class="chip">LangChain Middleware</span><span class="chip">LangFlow</span><span class="chip">OpenAI</span><span class="chip">Mistral</span><span class="chip">GigaChat</span><span class="chip">YandexGPT</span><span class="chip">OpenRouter</span><span class="chip">Ollama</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4><span class="ico">R</span>RAG &amp; Поиск</h4>
+        <div class="chips">
+          <span class="chip key">OpenSearch</span><span class="chip key">BM25</span><span class="chip">Qdrant</span><span class="chip">ChromaDB</span><span class="chip">FAISS</span><span class="chip">Pinecone</span><span class="chip">Neo4j</span><span class="chip">GraphRAG</span><span class="chip">Reranker</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4><span class="ico">O</span>Observability &amp; Оценка</h4>
+        <div class="chips">
+          <span class="chip key">RAGAS</span><span class="chip key">LangSmith</span><span class="chip">Langfuse</span><span class="chip">бенчмарки</span><span class="chip">метрики качества</span><span class="chip">A/B-тесты</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4><span class="ico">D</span>Data &amp; Бэкенд</h4>
+        <div class="chips">
+          <span class="chip key">Python</span><span class="chip key">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Streamlit</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Jenkins · CI/CD</span><span class="chip">DVC</span><span class="chip">Linux</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4><span class="ico">M</span>ML / NLP / Fine-tuning</h4>
+        <div class="chips">
+          <span class="chip key">Transformers · BERT</span><span class="chip">PyTorch</span><span class="chip">Keras</span><span class="chip">Sklearn</span><span class="chip">Unsloth</span><span class="chip">LSTM</span><span class="chip">CRF / BiLSTM</span><span class="chip">временные ряды</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4><span class="ico">+</span>Навыки &amp; soft</h4>
+        <div class="chips">
+          <span class="chip key">работа с&nbsp;заказчиком</span><span class="chip key">сбор и&nbsp;разбор ОС</span><span class="chip key">архитектура решений</span><span class="chip key">презентация продукта</span><span class="chip">prompt engineering</span><span class="chip">обучение команд</span><span class="chip">работа в&nbsp;команде</span><span class="chip">статистика</span><span class="chip">English B2</span><span class="chip">приоритизация</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow mono"><span class="num">04</span><span class="bar"></span> Опыт работы</div>
+      <h2>Путь от&nbsp;ядерной физики к&nbsp;<em>прикладному ИИ</em></h2>
+      <p>Путь от&nbsp;ядерной физики и&nbsp;математики к&nbsp;прикладному ИИ&nbsp;— фундаментальная база, которая в&nbsp;вакансии отмечена как&nbsp;преимущество.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-row reveal">
+        <div class="tl-when"><span class="cur">Май 2025 — н.в.</span></div>
+        <div class="tl-body">
+          <h4>Data Scientist</h4>
+          <div class="org">Сбер · Екатеринбург</div>
+          <p>Корпоративный AI-продукт для аналитиков: чат-ассистенты с&nbsp;гибридным поиском, агент генерации ТЗ на&nbsp;LangGraph, генерация кода UML, NER из&nbsp;документов, бенчмарки и&nbsp;пайплайн оценки моделей.</p>
+        </div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-when"><span class="cur">Окт 2024 — н.в.</span></div>
+        <div class="tl-body">
+          <h4>Научный исследователь · Ассистент преподавателя</h4>
+          <div class="org">УрФУ им.&nbsp;Б.&nbsp;Н.&nbsp;Ельцина</div>
+          <p>Автоматизация процессов в&nbsp;компаниях через ИИ (последний проект&nbsp;— автоматизация проверок документов для организации в&nbsp;Челябинске), ИИ-помощник для преподавателей. Преподаю курс «Генеративные языковые модели», научные статьи и&nbsp;конференции.</p>
+        </div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-when">Авг — Дек 2025</div>
+        <div class="tl-body">
+          <h4>Data Scientist</h4>
+          <div class="org">ООО «Инджайм» · Санкт-Петербург</div>
+          <p>Агент с&nbsp;5&nbsp;инструментами по&nbsp;нормативной документации для строительных организаций и&nbsp;LangGraph-цепочка с&nbsp;прерыванием для итеративной проверки и&nbsp;заполнения xlsx-таблиц с&nbsp;записью в&nbsp;БД.</p>
+        </div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-when">Окт 2024 — Дек 2025</div>
+        <div class="tl-body">
+          <h4>Эксперт по&nbsp;промпт-инжинирингу и&nbsp;ИИ</h4>
+          <div class="org">ООО «Зерокодер»</div>
+          <p>Разработка программы курса «Промт-инженер», запись уроков, проведение QA-сессий. Прикладная экспертиза в&nbsp;промптинге и&nbsp;обучении.</p>
+        </div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-when">Ноя — Дек 2025</div>
+        <div class="tl-body">
+          <h4>Преподаватель</h4>
+          <div class="org">МФТИ · Москва</div>
+          <p>Курс «Руководитель проектов в&nbsp;области ИИ»: использование LLM в&nbsp;проектах с&nbsp;быстрой интеграцией в&nbsp;процессы.</p>
+        </div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-when">Фев — Мар 2025</div>
+        <div class="tl-body">
+          <h4>Junior LLM / RAG Engineer</h4>
+          <div class="org">FronTech AI · Москва</div>
+          <p>ИИ-помощник для ответов на&nbsp;вопросы работников маркетплейсов на&nbsp;базе векторной БД ChromaDB; структуризация и&nbsp;обработка данных для векторного хранилища.</p>
+        </div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-when">2021 — 2023</div>
+        <div class="tl-body">
+          <h4>Практикант · Лаборант-исследователь</h4>
+          <div class="org">Сбер · УЦСБ · РФЯЦ&nbsp;ВНИИТФ</div>
+          <p>NER для мер господдержки бизнеса (CRF, BiLSTM, BERT); поиск аномалий во&nbsp;временных рядах (LSTM, OCSVM); экспериментальная ядерная физика и&nbsp;обработка данных в&nbsp;MatLab. Фундамент в&nbsp;ML и&nbsp;математике.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow mono reveal" style="justify-content:center"><span class="num">05</span><span class="bar"></span> Контакты</div>
+    <h2 class="reveal">Готова <em>превращать рутину в&nbsp;инструменты</em></h2>
+    <p class="lead reveal">Если вам нужен специалист, который не&nbsp;просто формулирует запросы к&nbsp;модели, а&nbsp;разрабатывает ботов, скрипты и&nbsp;интеграции&nbsp;— и&nbsp;при этом умеет работать с&nbsp;заказчиком и&nbsp;презентовать результат&nbsp;— буду рада обсудить детали. Работаю удалённо, готова к&nbsp;редким командировкам.</p>
+    <div class="contact-row stagger">
+      <a class="ccard" href="mailto:mayatskaya.katya@mail.ru">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+        <span><span class="k">Email</span><br><span class="val">mayatskaya.katya@mail.ru</span></span>
+      </a>
+      <a class="ccard" href="tel:+79517917815">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.96.72 2.88a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.2-1.29a2 2 0 0 1 2.11-.45c.92.35 1.88.59 2.88.72A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span><span class="k">Телефон</span><br><span class="val">+7 (951) 791-78-15</span></span>
+      </a>
+      <div class="ccard">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span><span class="k">Локация</span><br><span class="val">Екатеринбург · удалённо</span></span>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span class="mono">© 2026 ЕКАТЕРИНА МАЯЦКАЯ · ПОРТФОЛИО ПОД РОЛЬ AI&nbsp;AUTOMATION&nbsp;SPECIALIST</span>
+      <span class="mono">СОБРАНО ПОД ВАКАНСИЮ GOULASH.TECH</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // nav background on scroll
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>20);
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  // reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal,.stagger').forEach(el=>io.observe(el));
+
+  // animate hero immediately
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('header .reveal,header .stagger').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('in'),120+i*90);
+    });
+  });
+</script>
+</body>
+</html>
