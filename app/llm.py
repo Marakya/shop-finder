@@ -9,26 +9,16 @@ _client: AsyncOpenAI | None = None
 
 
 def _get_client() -> AsyncOpenAI:
-    """
-    Инициализирует и возвращает клиент для общения с OpenRouter.
-    Использует глобальную переменную _client для хранения экземпляра клиента.
-    Если клиент уже создан, возвращает его. Иначе — создаёт новый экземпляр
-    с базовым URL и API-ключом из переменных окружения.
-    """
     global _client
     if _client is None:
         _client = AsyncOpenAI(
-            base_url="https://openrouter.ai/api/v1",
-            api_key=os.getenv("OPENROUTER_API_KEY", ""),
+            api_key=os.getenv("OPENAI_API_KEY", ""),
         )
     return _client
 
 
 def _model() -> str:
-    """
-    Возвращает название модели для генерации
-    """
-    return os.getenv("OPENROUTER_MODEL", "nvidia/nemotron-3-super-120b-a12b:free")
+    return os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
 
 

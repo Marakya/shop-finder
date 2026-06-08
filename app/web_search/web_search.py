@@ -33,8 +33,7 @@ def _get_client() -> AsyncOpenAI:
     global _client
     if _client is None:
         _client = AsyncOpenAI(
-            base_url="https://openrouter.ai/api/v1",
-            api_key=os.getenv("OPENROUTER_API_KEY", ""),
+            api_key=os.getenv("OPENAI_API_KEY", ""),
         )
     return _client
 
@@ -119,7 +118,7 @@ async def extract_suppliers(query: str, results: list[dict]) -> list[dict]:
         blocks.append('\n'.join(parts))
 
     resp = await _get_client().chat.completions.create(
-        model=os.getenv("OPENROUTER_MODEL", "nvidia/nemotron-3-super-120b-a12b:free"),
+        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
         response_format={"type": "json_object"},
         messages=[
             {"role": "system", "content": HARVEST_SYSTEM},
